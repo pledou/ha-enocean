@@ -17,7 +17,6 @@ from homeassistant.helpers.entity import Entity
 from .const import (
     DATA_ENOCEAN,
     DEVICE_DOMAIN,
-    DOMAIN,
     ENOCEAN_DONGLE,
     LOGGER,
     SIGNAL_RECEIVE_MESSAGE,
@@ -70,7 +69,7 @@ class EnOceanEntity(Entity):
     def device_info(self) -> DeviceInfo:
         """Return device info for this entity."""
         return DeviceInfo(
-            identifiers={(DOMAIN, format_device_id_hex_underscore(self.dev_id))},
+            identifiers={device_identifier(self.dev_id)},
             name=getattr(self, "_device_name", None),
         )
 
@@ -348,6 +347,11 @@ def format_device_id_hex_underscore(dev_id: list[int]) -> str:
     return "_".join(f"{byte:02x}" for byte in dev_id)
 
 
+def device_identifier(dev_id: list[int]) -> tuple[str, str]:
+    """Return the registry identifier shared with the original EnOcean integration."""
+    return DEVICE_DOMAIN, format_device_id_hex_underscore(dev_id)
+
+
 class DynamicEnoceanEntity(EnOceanEntity):
     """Base class for dynamic EnOcean entities that use pre-parsed packet data.
 
@@ -491,8 +495,8 @@ async def async_create_entities_from_eep(
         return
 
     device_registry = dr.async_get(hass)
-    device_entry = device_registry.async_get_device(
-        identifiers={(DEVICE_DOMAIN, format_device_id_hex_underscore(device_id))}
+    device_entry = device_registry.async_get_device_by_identifier(
+        device_identifier(device_id), config_entry.entry_id
     )
     if not device_entry:
         LOGGER.warning(
@@ -501,7 +505,7 @@ async def async_create_entities_from_eep(
             platform_type,
         )
         return
-    if config_entry.entry_id not in device_entry.config_entries:
+    if device_entry.config_entry_id != config_entry.entry_id:
         LOGGER.warning(
             "Config entry %s not in device config entries for %s",
             config_entry.entry_id,

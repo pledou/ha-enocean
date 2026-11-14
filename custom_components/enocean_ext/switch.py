@@ -15,7 +15,7 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.typing import ConfigType, DiscoveryInfoType
 
-from .const import DATA_ENOCEAN, DOMAIN, ENOCEAN_DONGLE, LOGGER
+from .const import DATA_ENOCEAN, DEVICE_DOMAIN, DOMAIN, ENOCEAN_DONGLE, LOGGER
 from .dongle import SIGNAL_LEARNING_MODE_CHANGED
 from .entity import DynamicEnoceanEntity, EnOceanEntity, async_create_entities_from_eep
 from .types import EEPEntityDef
@@ -395,7 +395,7 @@ class EnOceanLearnSwitch(SwitchEntity):
     def device_info(self) -> DeviceInfo:
         """Return device info for the dongle."""
         return {
-            "identifiers": {(DOMAIN, self._dongle.identifier)},
+            "identifiers": {(DEVICE_DOMAIN, self._dongle.identifier)},
             "name": f"EnOcean Dongle ({self._dongle.identifier})",
             "manufacturer": "EnOcean",
         }

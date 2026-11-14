@@ -638,7 +638,6 @@
         - component: sensor
           name: "VVENT"
           config:
-            entity_category: "config"
             unit: "m³"
             icon: "mdi:fan"
         - component: sensor

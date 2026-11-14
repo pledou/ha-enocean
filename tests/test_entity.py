@@ -7,6 +7,8 @@ from types import SimpleNamespace
 import pytest
 
 from custom_components.enocean_ext import entity as eno_entity
+from custom_components.enocean_ext.number import EnOceanLearningDurationNumber
+from custom_components.enocean_ext.switch import EnOceanLearnSwitch
 from homeassistant.core import HomeAssistant
 
 
@@ -16,6 +18,30 @@ def test_format_helpers() -> None:
     assert (
         eno_entity.format_device_id_hex_underscore([0x01, 0x02, 0x0A, 0xFF])
         == "01_02_0a_ff"
+    )
+
+
+def test_device_info_uses_original_enocean_identifier() -> None:
+    """Entities should attach to the existing EnOcean device registry entry."""
+    entity = eno_entity.EnOceanEntity([0x04, 0x20, 0x58, 0xA5], data_field="VVENT")
+
+    assert entity.device_info["identifiers"] == {
+        ("enocean", "04_20_58_a5")
+    }
+
+
+def test_dongle_entities_use_original_enocean_identifier() -> None:
+    """Dongle controls should share the existing EnOcean dongle device."""
+    dongle = SimpleNamespace(identifier="enocean", learning_duration=5)
+
+    entities = (
+        EnOceanLearningDurationNumber(dongle),
+        EnOceanLearnSwitch(dongle),
+    )
+
+    assert all(
+        entity.device_info["identifiers"] == {("enocean", "enocean")}
+        for entity in entities
     )
 
 

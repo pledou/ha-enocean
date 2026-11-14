@@ -16,10 +16,10 @@ from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity import EntityCategory  # type: ignore[attr-defined]
 from homeassistant.helpers.typing import ConfigType
 
-from .const import DATA_ENOCEAN, DOMAIN, ENOCEAN_DONGLE, PLATFORMS
+from .const import DATA_ENOCEAN, DEVICE_DOMAIN, DOMAIN, ENOCEAN_DONGLE, PLATFORMS
 from .dongle import SIGNAL_DISCOVER_DEVICE, EnOceanDongle
 from .eep_devices import get_entities_for_device
-from .entity import format_device_id_hex, format_device_id_hex_underscore
+from .entity import device_identifier, format_device_id_hex
 from .types import DiscoveryInfo, EEPEntityDef, EepProfile, EntityType
 
 # Registry for platform entity add callbacks
@@ -87,8 +87,6 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> b
         file operations in the executor rather than inside the event loop.
         """
         device_id = discovery_info["device_id"]
-        # Convert device_id from list[int] to hex:hex:hex:hex format for device registry
-        device_id_hex_underscore = format_device_id_hex_underscore(device_id)
 
         # Narrow the TypedDict to a local variable so types are preserved
         eep_profile: EepProfile = discovery_info["eep_profile"]
@@ -116,8 +114,8 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> b
 
         device_registry = dr.async_get(hass)
         # Check if device already exists in device registry
-        existing_device = device_registry.async_get_device(
-            identifiers={(DOMAIN, device_id_hex_underscore)}
+        existing_device = device_registry.async_get_device_by_identifier(
+            device_identifier(device_id), config_entry.entry_id
         )
 
         # Check if device already has entities created
@@ -261,8 +259,8 @@ async def async_setup_entry(hass: HomeAssistant, config_entry: ConfigEntry) -> b
         if not existing_device:
             device_registry.async_get_or_create(
                 config_entry_id=config_entry.entry_id,
-                identifiers={(DOMAIN, format_device_id_hex_underscore(device_id))},
-                name=f"{DOMAIN} {format_device_id_hex(device_id)}",
+                identifiers={device_identifier(device_id)},
+                name=f"{DEVICE_DOMAIN} {format_device_id_hex(device_id)}",
                 manufacturer="EnOcean",
                 model=f"0x{rorg:02x} (func=0x{(rorg_func or 0):02x}, type=0x{rorg_type:02x})",
             )
@@ -345,12 +343,12 @@ async def async_remove_config_entry_device(
     The device will be re-discovered if it sends another packet.
     """
     # Check if device belongs to this config entry
-    if config_entry.entry_id not in device_entry.config_entries:
+    if device_entry.config_entry_id != config_entry.entry_id:
         return False
 
     # Check if device is an EnOcean device (has correct identifier format)
     for identifier in device_entry.identifiers:
-        if identifier[0] == DOMAIN:
+        if identifier[0] == DEVICE_DOMAIN:
             device_id_str = identifier[1]
             _LOGGER.info(
                 "Removing EnOcean device %s (%s) from integration",

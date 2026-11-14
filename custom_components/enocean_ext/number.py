@@ -12,7 +12,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DATA_ENOCEAN, DOMAIN, ENOCEAN_DONGLE, LOGGER
+from .const import DATA_ENOCEAN, DEVICE_DOMAIN, DOMAIN, ENOCEAN_DONGLE, LOGGER
 from .entity import (
     DynamicEnoceanEntity,
     EnOceanEntity,
@@ -280,7 +280,7 @@ class EnOceanLearningDurationNumber(RestoreNumber):
     def device_info(self) -> DeviceInfo:
         """Return device info for the dongle."""
         return {
-            "identifiers": {(DOMAIN, self._dongle.identifier)},
+            "identifiers": {(DEVICE_DOMAIN, self._dongle.identifier)},
             "name": f"EnOcean Dongle ({self._dongle.identifier})",
             "manufacturer": "EnOcean",
         }

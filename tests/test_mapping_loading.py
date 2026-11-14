@@ -37,6 +37,39 @@ def test_mapping_contains_d2_func01_type00() -> None:
     )
 
 
+def test_vvent_mapping_does_not_assign_config_category(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """VVENT is a sensor and must not use Home Assistant's config category."""
+    monkeypatch.setattr(ed, "_load_eep_profile", lambda _profile: object())
+    monkeypatch.setattr(
+        ed,
+        "_extract_eep_fields",
+        lambda _profile, rorg, func, type_: [
+            ed.EEPEntityDef(
+                description="Volume a Ventiler",
+                rorg=rorg,
+                rorg_func=func,
+                rorg_type=type_,
+                data_field="VVENT",
+                entity_type=ed.EntityType.SENSOR,
+            )
+        ],
+    )
+
+    entities = ed.get_entities_for_device(
+        {
+            "rorg": 0xD1079,
+            "rorg_func": 0x01,
+            "rorg_type": 0x00,
+            "manufacturer": None,
+        }
+    )
+
+    vvent = next(entity for entity in entities if entity.data_field == "VVENT")
+    assert vvent.entity_category is None
+
+
 def test_f6_missing_profile_returns_empty_list(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
