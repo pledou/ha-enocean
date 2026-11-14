@@ -4,9 +4,9 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from custom_components.enocean.const import DATA_ENOCEAN, ENOCEAN_DONGLE
-from custom_components.enocean.light import DynamicEnOceanLight
-from custom_components.enocean.types import EEPEntityDef, EntityType
+from custom_components.enocean_ext.const import DATA_ENOCEAN, ENOCEAN_DONGLE
+from custom_components.enocean_ext.light import DynamicEnOceanLight
+from custom_components.enocean_ext.types import EEPEntityDef, EntityType
 
 
 @pytest.fixture
@@ -182,7 +182,7 @@ def test_dynamic_light_fallback_without_command_template(mock_hass):
     
     # Mock _send_message and parent turn_on
     with patch.object(light, '_send_message') as mock_send, \
-         patch('custom_components.enocean.light.EnOceanLight.turn_on') as mock_parent:
+         patch('custom_components.enocean_ext.light.EnOceanLight.turn_on') as mock_parent:
         light.turn_on()
         
         # _send_message should NOT be called (no command template)

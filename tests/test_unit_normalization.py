@@ -1,6 +1,6 @@
 """Tests for EnOcean unit normalization in eep_devices._normalize_unit."""
 
-from custom_components.enocean import eep_devices as ed
+from custom_components.enocean_ext import eep_devices as ed
 from homeassistant.const import PERCENTAGE, UnitOfPower, UnitOfTemperature
 
 

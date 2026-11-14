@@ -1,8 +1,8 @@
 """Test channel expansion for select entities with enum options from EEP.xml."""
 
 import pytest
-from custom_components.enocean import eep_devices as ed
-from custom_components.enocean.types import EEPEntityDef, EntityType
+from custom_components.enocean_ext import eep_devices as ed
+from custom_components.enocean_ext.types import EEPEntityDef, EntityType
 
 
 def test_channels_expansion_inherits_enum_options_from_eep(monkeypatch: pytest.MonkeyPatch):

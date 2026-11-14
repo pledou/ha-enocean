@@ -4,7 +4,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from custom_components.enocean.dongle import EnOceanDongle
+from custom_components.enocean_ext.dongle import EnOceanDongle
 from homeassistant.core import HomeAssistant
 
 
@@ -64,7 +64,7 @@ async def test_valid_packet_accepted(
     """Test that valid packets are accepted and processed."""
     with (
         patch(
-            "custom_components.enocean.dongle.SerialCommunicator"
+            "custom_components.enocean_ext.dongle.SerialCommunicator"
         ) as mock_comm,
     ):
         mock_comm.return_value = MagicMock()
@@ -82,7 +82,7 @@ async def test_invalid_packet_rejected(
     """Test that packets with out-of-range values are rejected and logged."""
     with (
         patch(
-            "custom_components.enocean.dongle.SerialCommunicator"
+            "custom_components.enocean_ext.dongle.SerialCommunicator"
         ) as mock_comm,
     ):
         mock_comm.return_value = MagicMock()
@@ -101,7 +101,7 @@ async def test_out_of_range_detection(hass: HomeAssistant, mock_packet_invalid) 
     """Test that _has_out_of_range_fields correctly detects invalid fields."""
     with (
         patch(
-            "custom_components.enocean.dongle.SerialCommunicator"
+            "custom_components.enocean_ext.dongle.SerialCommunicator"
         ) as mock_comm,
     ):
         mock_comm.return_value = MagicMock()
@@ -118,7 +118,7 @@ async def test_no_out_of_range_detection(
     """Test that _has_out_of_range_fields returns False for valid packets."""
     with (
         patch(
-            "custom_components.enocean.dongle.SerialCommunicator"
+            "custom_components.enocean_ext.dongle.SerialCommunicator"
         ) as mock_comm,
     ):
         mock_comm.return_value = MagicMock()

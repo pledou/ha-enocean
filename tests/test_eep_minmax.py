@@ -2,7 +2,7 @@
 
 from bs4 import BeautifulSoup
 
-from custom_components.enocean.eep_devices import _extract_eep_fields
+from custom_components.enocean_ext.eep_devices import _extract_eep_fields
 
 
 def test_extract_min_max_from_scale_and_range() -> None:

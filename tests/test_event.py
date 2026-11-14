@@ -5,9 +5,9 @@ from unittest.mock import Mock, patch
 import pytest
 from enocean.protocol.constants import RORG
 
-from custom_components.enocean.const import DATA_ENOCEAN, DOMAIN
-from custom_components.enocean.event import DynamicEnOceanEvent, async_setup_entry
-from custom_components.enocean.types import EEPEntityDef, EntityType
+from custom_components.enocean_ext.const import DATA_ENOCEAN, DOMAIN
+from custom_components.enocean_ext.event import DynamicEnOceanEvent, async_setup_entry
+from custom_components.enocean_ext.types import EEPEntityDef, EntityType
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
@@ -79,7 +79,7 @@ async def test_add_events_from_eep_with_valid_entity(
 
     # Call the callback
     with patch(
-        "custom_components.enocean.event.async_create_entities_from_eep"
+        "custom_components.enocean_ext.event.async_create_entities_from_eep"
     ) as mock_create:
         await add_events_callback(device_id, entities_list, 0xF6, 0x02, 0x01)
         
@@ -122,7 +122,7 @@ async def test_add_events_from_eep_with_empty_enum_options(hass: HomeAssistant) 
     add_events_callback = hass.data[DATA_ENOCEAN]["platform_callbacks"]["event"]
 
     with patch(
-        "custom_components.enocean.event.async_create_entities_from_eep"
+        "custom_components.enocean_ext.event.async_create_entities_from_eep"
     ) as mock_create:
         await add_events_callback([0x01, 0x02, 0x03, 0x04], [entity_def], 0xF6, 0x02, 0x01)
         

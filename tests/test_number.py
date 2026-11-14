@@ -1,7 +1,7 @@
 """Tests for EnOcean number entity min/max/unit handling."""
 
-from custom_components.enocean.number import DynamicEnOceanNumber
-from custom_components.enocean.types import EEPEntityDef, EntityType
+from custom_components.enocean_ext.number import DynamicEnOceanNumber
+from custom_components.enocean_ext.types import EEPEntityDef, EntityType
 
 
 def test_number_uses_min_max_unit_from_constructor() -> None:

@@ -8,8 +8,8 @@ import pytest
 from enocean.protocol.constants import RORG
 from enocean.protocol.packet import RadioPacket
 
-from custom_components.enocean.const import DATA_ENOCEAN, ENOCEAN_DONGLE
-from custom_components.enocean.light import DynamicEnOceanLight, EnOceanLight
+from custom_components.enocean_ext.const import DATA_ENOCEAN, DOMAIN, ENOCEAN_DONGLE
+from custom_components.enocean_ext.light import DynamicEnOceanLight, EnOceanLight
 from homeassistant.components.light import ColorMode
 from homeassistant.core import HomeAssistant
 
@@ -20,7 +20,7 @@ from tests.common import MockConfigEntry
 def mock_enocean_entity():
     """Mock the EnOceanEntity parent initialization."""
     with patch(
-        "custom_components.enocean.light.EnOceanEntity.__init__",
+        "custom_components.enocean_ext.light.EnOceanEntity.__init__",
         return_value=None,
     ):
         yield
@@ -396,7 +396,7 @@ def test_d2_light_turn_on_with_channel(mock_enocean_entity, mock_hass_with_dongl
         if len(args) >= 3:
             sent_packets.append(args[2])  # args[0] is hass, args[1] is signal, args[2] is packet
 
-    with patch("custom_components.enocean.light.dispatcher_send", side_effect=capture_packet):
+    with patch("custom_components.enocean_ext.light.dispatcher_send", side_effect=capture_packet):
         light.turn_on()
 
     assert light._attr_is_on is True
@@ -427,7 +427,7 @@ def test_d2_light_turn_off_with_channel(mock_enocean_entity, mock_hass_with_dong
         if len(args) >= 3:
             sent_packets.append(args[2])  # args[0] is hass, args[1] is signal, args[2] is packet
 
-    with patch("custom_components.enocean.light.dispatcher_send", side_effect=capture_packet):
+    with patch("custom_components.enocean_ext.light.dispatcher_send", side_effect=capture_packet):
         light.turn_off()
 
     assert light._attr_is_on is False
@@ -462,7 +462,7 @@ def test_d2_light_multiple_channels(mock_enocean_entity, mock_hass_with_dongle) 
         if len(args) >= 3:
             sent_packets.append(args[2])  # args[0] is hass, args[1] is signal, args[2] is packet
 
-    with patch("custom_components.enocean.light.dispatcher_send", side_effect=capture_packet):
+    with patch("custom_components.enocean_ext.light.dispatcher_send", side_effect=capture_packet):
         light_ch0.turn_on()
         light_ch1.turn_on()
 
@@ -519,7 +519,7 @@ def test_d2_light_ignores_brightness_parameter(mock_enocean_entity, mock_hass_wi
             sent_packets.append(args[2])  # args[0] is hass, args[1] is signal, args[2] is packet
 
     # Try to set brightness (should be ignored for D2 relays)
-    with patch("custom_components.enocean.light.dispatcher_send", side_effect=capture_packet):
+    with patch("custom_components.enocean_ext.light.dispatcher_send", side_effect=capture_packet):
         light.turn_on(brightness=128)
 
     # Should still turn on, brightness parameter ignored
@@ -536,7 +536,7 @@ def test_dynamic_light_initialization() -> None:
     """Test DynamicEnOceanLight initialization."""
     dev_id = [0x04, 0x20, 0x58, 0xA5]
     
-    with patch("custom_components.enocean.entity.DynamicEnoceanEntity.__init__", return_value=None):
+    with patch("custom_components.enocean_ext.entity.DynamicEnoceanEntity.__init__", return_value=None):
         light = DynamicEnOceanLight(
             dev_id=dev_id,
             rorg=0xD2,
@@ -559,7 +559,7 @@ def test_dynamic_light_without_channel_is_brightness_mode() -> None:
     """Test DynamicEnOceanLight without channel uses brightness mode."""
     dev_id = [0x01, 0x02, 0x03, 0x04]
     
-    with patch("custom_components.enocean.entity.DynamicEnoceanEntity.__init__", return_value=None):
+    with patch("custom_components.enocean_ext.entity.DynamicEnoceanEntity.__init__", return_value=None):
         light = DynamicEnOceanLight(
             dev_id=dev_id,
             rorg=0xA5,
@@ -580,7 +580,7 @@ def test_dynamic_light_inherits_from_both_classes() -> None:
     """Test that DynamicEnOceanLight inherits from both parent classes."""
     dev_id = [0x05, 0x87, 0x5D, 0xB4]
     
-    with patch("custom_components.enocean.entity.DynamicEnoceanEntity.__init__", return_value=None):
+    with patch("custom_components.enocean_ext.entity.DynamicEnoceanEntity.__init__", return_value=None):
         light = DynamicEnOceanLight(
             dev_id=dev_id,
             rorg=0xD2,
@@ -603,10 +603,10 @@ def test_dynamic_light_inherits_from_both_classes() -> None:
 
 async def test_async_setup_entry_registers_light_callback(hass: HomeAssistant) -> None:
     """Test that async_setup_entry registers light platform callback."""
-    from custom_components.enocean.light import async_setup_entry
+    from custom_components.enocean_ext.light import async_setup_entry
     
     config_entry = MockConfigEntry(
-        domain="enocean",
+        domain=DOMAIN,
         data={"device": "/dev/ttyUSB0"},
     )
     
@@ -624,10 +624,10 @@ async def test_async_setup_entry_registers_light_callback(hass: HomeAssistant) -
 
 async def test_light_callback_extracts_channel_from_config(hass: HomeAssistant) -> None:
     """Test that light callback extracts channel parameter from entity config."""
-    from custom_components.enocean.light import async_setup_entry
+    from custom_components.enocean_ext.light import async_setup_entry
     
     config_entry = MockConfigEntry(
-        domain="enocean",
+        domain=DOMAIN,
         data={"device": "/dev/ttyUSB0"},
     )
     
@@ -648,7 +648,7 @@ async def test_light_callback_extracts_channel_from_config(hass: HomeAssistant) 
     
     device_id = [0x05, 0x87, 0x5D, 0xB4]
     
-    with patch("custom_components.enocean.light.async_create_entities_from_eep") as mock_create:
+    with patch("custom_components.enocean_ext.light.async_create_entities_from_eep") as mock_create:
         mock_create.return_value = None
         
         await callback(device_id, entities_list, 0xD2, 0x01, 0x12)
@@ -670,10 +670,10 @@ async def test_light_callback_extracts_channel_from_config(hass: HomeAssistant) 
 
 async def test_light_callback_handles_missing_channel(hass: HomeAssistant) -> None:
     """Test that light callback handles entities without channel config."""
-    from custom_components.enocean.light import async_setup_entry
+    from custom_components.enocean_ext.light import async_setup_entry
     
     config_entry = MockConfigEntry(
-        domain="enocean",
+        domain=DOMAIN,
         data={"device": "/dev/ttyUSB0"},
     )
     
@@ -692,7 +692,7 @@ async def test_light_callback_handles_missing_channel(hass: HomeAssistant) -> No
     
     device_id = [0x01, 0x02, 0x03, 0x04]
     
-    with patch("custom_components.enocean.light.async_create_entities_from_eep") as mock_create:
+    with patch("custom_components.enocean_ext.light.async_create_entities_from_eep") as mock_create:
         mock_create.return_value = None
         
         await callback(device_id, entities_list, 0xA5, 0x02, 0x05)
@@ -707,10 +707,10 @@ async def test_light_callback_handles_missing_channel(hass: HomeAssistant) -> No
 
 async def test_light_platform_uses_correct_entity_class(hass: HomeAssistant) -> None:
     """Test that light platform uses DynamicEnOceanLight class."""
-    from custom_components.enocean.light import async_setup_entry
+    from custom_components.enocean_ext.light import async_setup_entry
     
     config_entry = MockConfigEntry(
-        domain="enocean",
+        domain=DOMAIN,
         data={"device": "/dev/ttyUSB0"},
     )
     
@@ -725,7 +725,7 @@ async def test_light_platform_uses_correct_entity_class(hass: HomeAssistant) -> 
     entities_list = [{"component": "light", "name": "test", "config": {"channel": 0}}]
     device_id = [0x05, 0x87, 0x5D, 0xB4]
     
-    with patch("custom_components.enocean.light.async_create_entities_from_eep") as mock_create:
+    with patch("custom_components.enocean_ext.light.async_create_entities_from_eep") as mock_create:
         mock_create.return_value = None
         
         await callback(device_id, entities_list, 0xD2, 0x01, 0x12)
@@ -808,7 +808,7 @@ def test_d2_light_with_invalid_channel_type(mock_enocean_entity, mock_hass_with_
         sent_packets.append(packet)
     
     # Should handle gracefully (channel & 0xFF will work with strings that can convert)
-    with patch("custom_components.enocean.light.dispatcher_send", side_effect=capture_packet):
+    with patch("custom_components.enocean_ext.light.dispatcher_send", side_effect=capture_packet):
         try:
             light.turn_on()
             # If it succeeds, verify packet was sent

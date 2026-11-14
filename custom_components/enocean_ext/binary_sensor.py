@@ -20,7 +20,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import DATA_ENOCEAN, LOGGER
+from .const import DATA_ENOCEAN, DOMAIN, LOGGER
 from .eep_devices import EEPEntityDef
 from .entity import DynamicEnoceanEntity, EnOceanEntity, async_create_entities_from_eep
 
@@ -28,7 +28,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 DEFAULT_NAME = "EnOcean binary sensor"
-DEPENDENCIES = ["enocean"]
+DEPENDENCIES = [DOMAIN]
 EVENT_BUTTON_PRESSED = "button_pressed"
 
 PLATFORM_SCHEMA = BINARY_SENSOR_PLATFORM_SCHEMA.extend(

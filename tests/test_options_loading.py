@@ -2,7 +2,7 @@
 
 from unittest.mock import patch
 
-from custom_components.enocean.const import DATA_ENOCEAN, DOMAIN, ENOCEAN_DONGLE
+from custom_components.enocean_ext.const import DATA_ENOCEAN, DOMAIN, ENOCEAN_DONGLE
 from homeassistant.const import CONF_DEVICE
 from homeassistant.core import HomeAssistant
 
@@ -47,7 +47,7 @@ async def test_config_entry_initializes_runtime_data_and_dongle(
 
     # Patch SerialCommunicator to avoid touching real hardware
     with patch(
-        "custom_components.enocean.dongle.SerialCommunicator",
+        "custom_components.enocean_ext.dongle.SerialCommunicator",
         DummySerialCommunicator,
     ):
         # Perform config entry setup

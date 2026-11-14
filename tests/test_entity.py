@@ -1,4 +1,4 @@
-"""Unit tests for custom_components.enocean.entity module."""
+"""Unit tests for custom_components.enocean_ext.entity module."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from custom_components.enocean import entity as eno_entity
+from custom_components.enocean_ext import entity as eno_entity
 from homeassistant.core import HomeAssistant
 
 

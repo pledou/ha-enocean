@@ -4,7 +4,7 @@ from unittest.mock import MagicMock, Mock, patch
 
 from enocean.protocol.constants import RORG
 
-from custom_components.enocean.dongle import EnOceanDongle
+from custom_components.enocean_ext.dongle import EnOceanDongle
 from homeassistant.core import HomeAssistant
 
 
@@ -20,7 +20,7 @@ def test_directed_packet_not_parsed(hass: HomeAssistant) -> None:
     """
     # Create dongle
     with patch(
-        "custom_components.enocean.dongle.SerialCommunicator"
+        "custom_components.enocean_ext.dongle.SerialCommunicator"
     ) as mock_comm:
         mock_comm.return_value = MagicMock()
         mock_comm.return_value.teach_in = False
@@ -63,7 +63,7 @@ def test_broadcast_packet_is_parsed(hass: HomeAssistant) -> None:
     """Test that broadcast packets are parsed normally."""
     # Create dongle
     with patch(
-        "custom_components.enocean.dongle.SerialCommunicator"
+        "custom_components.enocean_ext.dongle.SerialCommunicator"
     ) as mock_comm:
         mock_comm.return_value = MagicMock()
         mock_comm.return_value.teach_in = False
@@ -130,7 +130,7 @@ def test_ventilairsec_cmd8_registers_sensor_profile(hass: HomeAssistant) -> None
     """
     # Create dongle
     with patch(
-        "custom_components.enocean.dongle.SerialCommunicator"
+        "custom_components.enocean_ext.dongle.SerialCommunicator"
     ) as mock_comm:
         mock_comm.return_value = MagicMock()
         mock_comm.return_value.teach_in = False

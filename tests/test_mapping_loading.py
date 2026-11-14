@@ -11,8 +11,8 @@ import logging
 
 import pytest
 
-from custom_components.enocean import eep_devices as ed
-from custom_components.enocean.eep_devices import _load_eep_mapping
+from custom_components.enocean_ext import eep_devices as ed
+from custom_components.enocean_ext.eep_devices import _load_eep_mapping
 
 
 def test_mapping_contains_d2_func01_type00() -> None:

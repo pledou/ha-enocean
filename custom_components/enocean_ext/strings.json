@@ -19,10 +19,10 @@
       },
       "manual": {
         "data": {
-          "device": "[%key:component::enocean::config::step::detect::data::device%]"
+          "device": "[%key:component::enocean_ext::config::step::detect::data::device%]"
         },
         "data_description": {
-          "device": "[%key:component::enocean::config::step::detect::data_description::device%]"
+          "device": "[%key:component::enocean_ext::config::step::detect::data_description::device%]"
         },
         "description": "Enter the path to your EnOcean USB dongle."
       }

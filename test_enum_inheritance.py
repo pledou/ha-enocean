@@ -12,7 +12,7 @@ sys.path.insert(0, '/config/ha-enocean-repo')
 sys.path.insert(0, '/config/enocean')
 
 # Import from the custom component's types module
-from custom_components.enocean.types import EEPEntityDef, EntityType
+from custom_components.enocean_ext.types import EEPEntityDef, EntityType
 
 print("="*80)
 print("Testing enum_options and enum_items inheritance in channel expansion")
@@ -43,7 +43,7 @@ print(f"   enum_items: {eep_ebm.enum_items}")
 eep_entities = [eep_ebm]
 
 # Now import the function to test
-from custom_components.enocean.eep_devices import _expand_channel_entities
+from custom_components.enocean_ext.eep_devices import _expand_channel_entities
 
 # TEST 1: YAML without explicit options (should inherit from EEP)
 print("\n" + "="*80)

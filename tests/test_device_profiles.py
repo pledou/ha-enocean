@@ -7,21 +7,18 @@ from unittest.mock import Mock, patch
 from enocean.protocol.constants import RORG
 import pytest
 
-from custom_components.enocean.const import CONF_DEVICE_PROFILES
-from custom_components.enocean.dongle import EnOceanDongle, SIGNAL_DISCOVER_DEVICE
+from custom_components.enocean_ext.const import CONF_DEVICE_PROFILES, DOMAIN
+from custom_components.enocean_ext.dongle import EnOceanDongle, SIGNAL_DISCOVER_DEVICE
 from homeassistant.const import CONF_DEVICE
 from homeassistant.core import HomeAssistant
 
 from tests.common import MockConfigEntry
 
-DOMAIN = "enocean"
-
-
 @pytest.fixture
 def mock_serial_communicator():
     """Mock the SerialCommunicator."""
     with patch(
-        "custom_components.enocean.dongle.SerialCommunicator"
+        "custom_components.enocean_ext.dongle.SerialCommunicator"
     ) as mock_comm:
         mock_instance = Mock()
         mock_instance.teach_in = False
@@ -453,13 +450,13 @@ async def test_learning_mode_rps_without_ute_registers_profile_and_dispatches_di
         dispatched.append((signal, payload))
 
     monkeypatch.setattr(
-        "custom_components.enocean.dongle.dispatcher_send", _fake_dispatcher_send
+        "custom_components.enocean_ext.dongle.dispatcher_send", _fake_dispatcher_send
     )
 
     class DummyRadioPacket:
         """Simple stand-in for enocean RadioPacket in unit tests."""
 
-    monkeypatch.setattr("custom_components.enocean.dongle.RadioPacket", DummyRadioPacket)
+    monkeypatch.setattr("custom_components.enocean_ext.dongle.RadioPacket", DummyRadioPacket)
 
     packet = DummyRadioPacket()
     packet.rorg = RORG.RPS

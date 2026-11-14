@@ -4,8 +4,9 @@ import logging
 
 from homeassistant.const import Platform
 
-DOMAIN = "enocean"
-DATA_ENOCEAN = "enocean"
+DOMAIN = "enocean_ext"
+DEVICE_DOMAIN = "enocean"
+DATA_ENOCEAN = "enocean_ext"
 ENOCEAN_DONGLE = "dongle"
 CONF_DEVICE_PROFILES = "device_profiles"
 

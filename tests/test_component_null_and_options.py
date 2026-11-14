@@ -1,7 +1,7 @@
 """Test that component: null prevents entity creation and channels inherit options."""
 import pytest
-from custom_components.enocean import eep_devices as ed
-from custom_components.enocean.types import EEPEntityDef, EntityType
+from custom_components.enocean_ext import eep_devices as ed
+from custom_components.enocean_ext.types import EEPEntityDef, EntityType
 
 
 def test_component_null_skips_entity_creation(monkeypatch: pytest.MonkeyPatch):

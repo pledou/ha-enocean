@@ -1,6 +1,6 @@
 """Tests for DynamicEnOceanSwitch parsing behavior."""
 
-from custom_components.enocean.switch import DynamicEnOceanSwitch
+from custom_components.enocean_ext.switch import DynamicEnOceanSwitch
 
 
 class DummyPacket:

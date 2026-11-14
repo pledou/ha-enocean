@@ -3,16 +3,16 @@
 from unittest.mock import Mock, patch
 
 from homeassistant import config_entries
-from custom_components.enocean.config_flow import EnOceanFlowHandler
-from custom_components.enocean.const import DOMAIN
+from custom_components.enocean_ext.config_flow import EnOceanFlowHandler
+from custom_components.enocean_ext.const import DOMAIN
 from homeassistant.const import CONF_DEVICE
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
 from tests.common import MockConfigEntry
 
-DONGLE_VALIDATE_PATH_METHOD = "custom_components.enocean.dongle.validate_path"
-DONGLE_DETECT_METHOD = "custom_components.enocean.dongle.detect"
+DONGLE_VALIDATE_PATH_METHOD = "custom_components.enocean_ext.dongle.validate_path"
+DONGLE_DETECT_METHOD = "custom_components.enocean_ext.dongle.detect"
 
 
 async def test_user_flow_cannot_create_multiple_instances(hass: HomeAssistant) -> None:

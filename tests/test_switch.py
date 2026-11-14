@@ -1,6 +1,6 @@
 """Tests for EnOcean switch entity behavior."""
 
-from custom_components.enocean.switch import EnOceanSwitch
+from custom_components.enocean_ext.switch import EnOceanSwitch
 
 
 def test_switch_turn_on_and_off_sends_command_and_updates_state() -> None:
@@ -13,7 +13,7 @@ def test_switch_turn_on_and_off_sends_command_and_updates_state() -> None:
 
     # Mock hass and dongle
     from unittest.mock import Mock
-    from custom_components.enocean.const import DATA_ENOCEAN, ENOCEAN_DONGLE
+    from custom_components.enocean_ext.const import DATA_ENOCEAN, ENOCEAN_DONGLE
     
     mock_dongle = Mock()
     mock_dongle.base_id = [0xFF, 0xFF, 0xFF, 0xFF]

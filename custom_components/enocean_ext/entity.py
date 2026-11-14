@@ -16,6 +16,7 @@ from homeassistant.helpers.entity import Entity
 
 from .const import (
     DATA_ENOCEAN,
+    DEVICE_DOMAIN,
     DOMAIN,
     ENOCEAN_DONGLE,
     LOGGER,
@@ -491,7 +492,7 @@ async def async_create_entities_from_eep(
 
     device_registry = dr.async_get(hass)
     device_entry = device_registry.async_get_device(
-        identifiers={("enocean", format_device_id_hex_underscore(device_id))}
+        identifiers={(DEVICE_DOMAIN, format_device_id_hex_underscore(device_id))}
     )
     if not device_entry:
         LOGGER.warning(

@@ -8,8 +8,8 @@ from __future__ import annotations
 
 import pytest
 
-from custom_components.enocean import eep_devices as ed
-from custom_components.enocean.types import EntityType, EEPEntityDef
+from custom_components.enocean_ext import eep_devices as ed
+from custom_components.enocean_ext.types import EntityType, EEPEntityDef
 
 
 def test_channels_attribute_expands_to_multiple_entities(monkeypatch: pytest.MonkeyPatch):

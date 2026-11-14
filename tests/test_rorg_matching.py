@@ -7,7 +7,8 @@ from unittest.mock import Mock, patch
 from enocean.protocol.constants import RORG
 import pytest
 
-from custom_components.enocean.dongle import EnOceanDongle
+from custom_components.enocean_ext.const import DOMAIN
+from custom_components.enocean_ext.dongle import EnOceanDongle
 from homeassistant.core import HomeAssistant
 
 from tests.common import MockConfigEntry
@@ -17,7 +18,7 @@ from tests.common import MockConfigEntry
 def mock_serial_communicator():
     """Mock the SerialCommunicator used by EnOceanDongle."""
     with patch(
-        "custom_components.enocean.dongle.SerialCommunicator"
+        "custom_components.enocean_ext.dongle.SerialCommunicator"
     ) as mock_comm:
         mock_instance = Mock()
         mock_instance.teach_in = False
@@ -37,7 +38,7 @@ async def test_parse_accepts_combined_numeric_rorg(
     """
     # Setup config entry and dongle
     config_entry = MockConfigEntry(
-        domain="enocean",
+        domain=DOMAIN,
         data={
             "device": "/dev/ttyUSB0",
         },

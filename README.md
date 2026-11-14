@@ -111,27 +111,19 @@ This architecture ensures the integration remains maintainable, testable, and ea
 
 ## Installation
 
-### HACS (Recommended)
+### MarketPlace
 
-1. Open HACS in your Home Assistant instance
-2. Click on "Integrations"
-3. Click the three dots in the top right corner
-4. Select "Custom repositories"
-5. Add this repository URL: `https://github.com/pledou/ha-enocean`
-6. Select category "Integration"
-7. Click "Add"
-8. Find "EnOcean Extended" in the integration list and click "Download"
-9. Restart Home Assistant
+1. Open Marketplace in your Home Assistant instance
+2. Click on "Add with a link"
+3. Add this repository URL: `https://github.com/pledou/ha-enocean`
+4. Click "Add"
+5. Restart Home Assistant
 
 ### Manual Installation
 
 1. Download the latest release from the [releases page](https://github.com/pledou/ha-enocean/releases)
-2. Extract the `custom_components/enocean` folder to your Home Assistant's `custom_components` directory
+2. Extract the `custom_components/enocean_ext` folder to your Home Assistant's `custom_components` directory
 3. Restart Home Assistant
-
-### Note on HACS Validation
-
-When validating this repository, HACS may show a warning about the brands repository: **"The repository has not been added as a custom domain to the brands repo"**. This is expected and not an issue. This custom integration uses the `enocean` domain (same as the core Home Assistant integration) and automatically inherits the existing EnOcean branding from the [Home Assistant brands repository](https://github.com/home-assistant/brands). Since this integration replaces/extends the core enocean component, it reuses the official enocean brand assets (logo, icon, etc.).
 
 ## Configuration
 
@@ -158,7 +150,7 @@ When validating this repository, HACS may show a warning about the brands reposi
 ### Special Devices
 - VentilAirSec ventilation units with full control and monitoring
 
-For a complete list of supported profiles, see [EEP Platform Mapping](custom_components/enocean/eep_platform_mapping.yaml).
+For a complete list of supported profiles, see [EEP Platform Mapping](custom_components/enocean_ext/eep_platform_mapping.yaml).
 
 ## Dependencies
 
@@ -190,7 +182,7 @@ pytest
 
 Run tests with coverage:
 ```bash
-pytest --cov=custom_components.enocean --cov-report=html
+pytest --cov=custom_components.enocean_ext --cov-report=html
 ```
 
 Run specific test files:

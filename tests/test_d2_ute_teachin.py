@@ -7,21 +7,18 @@ from unittest.mock import Mock, patch
 from enocean.protocol.constants import RORG
 import pytest
 
-from custom_components.enocean.const import CONF_DEVICE_PROFILES
-from custom_components.enocean.dongle import EnOceanDongle, SIGNAL_DISCOVER_DEVICE, SIGNAL_RECEIVE_MESSAGE
+from custom_components.enocean_ext.const import CONF_DEVICE_PROFILES, DOMAIN
+from custom_components.enocean_ext.dongle import EnOceanDongle, SIGNAL_DISCOVER_DEVICE, SIGNAL_RECEIVE_MESSAGE
 from homeassistant.const import CONF_DEVICE
 from homeassistant.core import HomeAssistant
 
 from tests.common import MockConfigEntry
 
-DOMAIN = "enocean"
-
-
 @pytest.fixture
 def mock_serial_communicator():
     """Mock the SerialCommunicator."""
     with patch(
-        "custom_components.enocean.dongle.SerialCommunicator"
+        "custom_components.enocean_ext.dongle.SerialCommunicator"
     ) as mock_comm:
         mock_instance = Mock()
         mock_instance.teach_in = False
@@ -60,7 +57,7 @@ async def test_d2_01_12_ute_teachin_then_operational_packet(
         dispatched.append((signal, payload))
 
     monkeypatch.setattr(
-        "custom_components.enocean.dongle.dispatcher_send", _fake_dispatcher_send
+        "custom_components.enocean_ext.dongle.dispatcher_send", _fake_dispatcher_send
     )
 
     # Mock RadioPacket and UTETeachInPacket classes
@@ -73,8 +70,8 @@ async def test_d2_01_12_ute_teachin_then_operational_packet(
     class DummyUTETeachInPacket(DummyRadioPacket):
         """Simple stand-in for UTETeachInPacket."""
 
-    monkeypatch.setattr("custom_components.enocean.dongle.RadioPacket", DummyRadioPacket)
-    monkeypatch.setattr("custom_components.enocean.dongle.UTETeachInPacket", DummyUTETeachInPacket)
+    monkeypatch.setattr("custom_components.enocean_ext.dongle.RadioPacket", DummyRadioPacket)
+    monkeypatch.setattr("custom_components.enocean_ext.dongle.UTETeachInPacket", DummyUTETeachInPacket)
 
     # Step 1: Simulate UTE teach-in packet from D2-01-12 device
     ute_packet = DummyUTETeachInPacket()
@@ -176,13 +173,13 @@ async def test_d2_operational_packet_ignored_without_ute_teachin(
         dispatched.append((signal, payload))
 
     monkeypatch.setattr(
-        "custom_components.enocean.dongle.dispatcher_send", _fake_dispatcher_send
+        "custom_components.enocean_ext.dongle.dispatcher_send", _fake_dispatcher_send
     )
 
     class DummyRadioPacket:
         """Simple stand-in for enocean RadioPacket."""
 
-    monkeypatch.setattr("custom_components.enocean.dongle.RadioPacket", DummyRadioPacket)
+    monkeypatch.setattr("custom_components.enocean_ext.dongle.RadioPacket", DummyRadioPacket)
 
     # Send operational D2 packet WITHOUT prior UTE teach-in
     d2_packet = DummyRadioPacket()
